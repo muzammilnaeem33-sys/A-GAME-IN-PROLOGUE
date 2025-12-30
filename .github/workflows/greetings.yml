@@ -1,0 +1,20 @@
+name: Test Elastic Email Action
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Elastic Email Action
+        uses: muzammilmalik-mm/elastic-email-action@v0.0.1-test
+        with:
+          subject: "Test Email from GitHub Action"
+          to: "your@email.com"
+          from: "noreply@yourdomain.com"
+          body: "This email confirms the GitHub Action trigger worked."
+        env:
+          ELASTIC_EMAIL_API_KEY: ${{ secrets.ELASTIC_EMAIL_API_KEY }}
